@@ -35,8 +35,9 @@
     color: var(--ink);
     line-height: 1.5;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; position: relative; }
-  .updated { position: absolute; top: 10px; right: 20px; margin: 0; font-size: 0.75rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  .page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; }
+  .updated { margin: 0; font-size: 0.75rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 4px; }
   .sub { color: var(--muted); margin: 0 0 28px; }
 
@@ -256,8 +257,10 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="updated" id="updated" hidden>Last updated on : <span id="updated-date"></span></p>
-  <h1>Suresh Subramanian - SP Event Log</h1>
+  <div class="page-head">
+    <h1>Suresh Subramanian - SP Event Log</h1>
+    <p class="updated" id="updated" hidden>Last updated on : <span id="updated-date"></span></p>
+  </div>
   <p class="sub">Events I attended or experienced during Sadhanapada 2026.</p>
 
   <section class="panel timeline" aria-labelledby="tl-title">
@@ -705,7 +708,10 @@
   function showUpdated() {
     var iso = fileUpdated;
     entries.forEach(function (e) { if (e.updated && e.updated > iso) iso = e.updated; });
-    if (!iso && entries.length) iso = chronological().pop().date;
+    if (!iso && entries.length) {                           // events.json from an older main page: no change date inside
+      iso = chronological().pop().date;
+      if (iso > today()) iso = today();                     // never show a date in the future
+    }
     $("updated").hidden = !iso;
     if (iso) $("updated-date").textContent = formatDate(iso);
   }
