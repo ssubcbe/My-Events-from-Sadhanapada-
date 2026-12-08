@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-15",
+  "updated": "2026-12-08",
   "events": [
     {
       "id": 11,
@@ -203,12 +203,30 @@
       "notes": "INSIGHT Program Volunteering - Reporting on 23rd Nov, 6:00 pm. My Linkedin Post \nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7533434907889426432/"
     },
     {
+      "id": 29,
+      "date": "2026-12-03",
+      "event": "(5 days) Additonal Karma Sadhana - Akshya Hall",
+      "category": "Sadhanapada Events",
+      "location": "",
+      "notes": "Additional Karma Sadhana at Akshya Hall from 3rd Dec to 7th Dec.",
+      "updated": "2026-12-08"
+    },
+    {
       "id": 28,
       "date": "2026-12-10",
       "event": "5th SP Monthly Meet",
       "category": "Sadhanapada Events",
       "location": "",
       "notes": "Input pending"
+    },
+    {
+      "id": 30,
+      "date": "2026-12-14",
+      "event": "1-2-1 Yoga Asana Session",
+      "category": "Others",
+      "location": "",
+      "notes": "Personal attention to me by Hatha Yoga Teacher 3:00 pm to 6 pm.",
+      "updated": "2026-12-08"
     },
     {
       "id": 20,
