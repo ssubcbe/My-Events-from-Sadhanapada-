@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "events": [
     {
       "id": 11,
@@ -225,8 +225,18 @@
       "date": "2026-12-10",
       "event": "5th SP Monthly Meet",
       "category": "Sadhanapada Events",
+      "location": "Kondrai Stay Area",
+      "notes": "One of the best monthly meet. Experienced Tamil songs of Shiva in the form of Kailasha Vadhiyam. Mesmerizing music and thoroughly enjoyed. The IE question for discussion is \"This moment is inevitable. What is there right now is all that is\", plus a few Sadhguru's video on this topic.",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": 32,
+      "date": "2026-12-11",
+      "event": "Shifted to a new room 207-B",
+      "category": "Others",
       "location": "",
-      "notes": "Input pending"
+      "notes": "12 member room with big space and good ventilation",
+      "updated": "2026-12-11"
     },
     {
       "id": 30,
