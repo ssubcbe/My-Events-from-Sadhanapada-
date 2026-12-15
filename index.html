@@ -96,17 +96,28 @@
   .count { color: var(--muted); font-size: 0.9rem; margin-left: auto; }
 
   .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-  table { width: 100%; border-collapse: collapse; min-width: 640px; }
-  th, td { text-align: left; padding: 11px 14px; vertical-align: top; border-bottom: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; min-width: 900px; }
+  th, td { text-align: left; padding: 11px 10px; vertical-align: top; border-bottom: 1px solid var(--line); }
   th { font-size: 0.85rem; font-weight: 600; color: var(--muted); background: var(--head-bg); white-space: nowrap; }
   tr:last-child td { border-bottom: 0; }
   td { font-size: calc(1rem - 2pt); }
   td.no { width: 56px; color: var(--muted); font-variant-numeric: tabular-nums; }
   td.date { white-space: nowrap; font-variant-numeric: tabular-nums; }
   td.none { color: #9aa6a5; }
-  td.notes { color: #364444; white-space: pre-wrap; max-width: 320px; }
+  td.notes { color: #364444; white-space: pre-wrap; min-width: 240px; width: 34%; }
+  td.event { min-width: 150px; }
   td.row-actions { white-space: nowrap; text-align: right; }
-  td.row-actions button { margin-left: 4px; }
+  td.row-actions button { margin-left: 3px; }
+  td.row-actions button.small { padding: 1px 7px; font-size: 0.7rem; font-weight: 500; border-radius: 4px; line-height: 1.5; }
+  .sort-row th { padding: 6px 10px 0; border-bottom: 0; font-weight: 400; }
+  .sort-lbl { font-size: 0.7rem; color: var(--muted); margin-right: 4px; }
+  .sortbtn {
+    padding: 0 5px; font-size: 0.62rem; line-height: 1.6; font-weight: 400;
+    background: #fff; color: var(--muted); border: 1px solid #b9c4c3; border-radius: 3px;
+  }
+  .sortbtn + .sortbtn { margin-left: 2px; }
+  .sortbtn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  td.added { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .tag {
     display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 1em;
   }
@@ -309,7 +320,15 @@
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>No</th><th>Date</th><th>Event</th><th>Category</th><th>Location</th><th>Notes</th><th></th></tr>
+        <tr class="sort-row">
+          <th></th>
+          <th><span class="sort-lbl">Sort</span>
+            <button type="button" class="sortbtn" data-key="date" data-dir="asc" aria-label="Sort by event date, oldest first" title="Oldest first">&#9650;</button><button type="button" class="sortbtn" data-key="date" data-dir="desc" aria-label="Sort by event date, latest first" title="Latest first">&#9660;</button></th>
+          <th><span class="sort-lbl">Sort</span>
+            <button type="button" class="sortbtn" data-key="added" data-dir="asc" aria-label="Sort by date added, oldest first" title="Oldest first">&#9650;</button><button type="button" class="sortbtn" data-key="added" data-dir="desc" aria-label="Sort by date added, latest first" title="Latest first">&#9660;</button></th>
+          <th colspan="5"></th>
+        </tr>
+        <tr><th>No</th><th>Event Date</th><th>Date added</th><th>Event</th><th>Category</th><th>Location</th><th>Notes</th><th></th></tr>
       </thead>
       <tbody id="rows"></tbody>
     </table>
@@ -324,7 +343,7 @@
     <input type="file" id="import-file" accept="application/json,.json" hidden>
   </div>
   <p class="hint">Events are saved in this browser only. Download a backup to move them to another device or browser. The share page (timeline.html) shows the events from the events.json file in your GitHub repository, so upload a fresh events.json whenever you want to update it.</p>
-  <p class="hint">Version: 8 Dec 2026 p (last updated on heading line)</p>
+  <p class="hint">Version: 15 Dec 2026 q (event date, date added, sorting)</p>
 </div>
 
 <div id="tip" class="tip" role="tooltip"></div>
@@ -461,26 +480,56 @@
   }
 
   // ---- Render ----
+  // Sorting of the table. Default: latest event date on top.
+  var sortKey = "date", sortDir = "desc";
+  function sortList(list) {
+    var dir = sortDir === "asc" ? 1 : -1;
+    return list.slice().sort(function (a, b) {
+      if (sortKey === "added") {
+        var x = a.added || "", y = b.added || "";
+        if (!x !== !y) return x ? -1 : 1;              // records with no added date always go last
+        if (x !== y) return dir * x.localeCompare(y);
+      } else if ((a.date || "") !== (b.date || "")) {
+        return dir * (a.date || "").localeCompare(b.date || "");
+      }
+      return dir * ((a.date || "").localeCompare(b.date || "") || a.id - b.id);
+    });
+  }
+  function syncSortButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll(".sortbtn"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-key") === sortKey && b.getAttribute("data-dir") === sortDir ? "true" : "false");
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".sortbtn"), function (b) {
+    b.addEventListener("click", function () {
+      sortKey = b.getAttribute("data-key");
+      sortDir = b.getAttribute("data-dir");
+      render();
+    });
+  });
+
   function render() {
     var q = els.search.value.trim().toLowerCase();
     var cat = els.filter.value, loc = els.locFilter.value;
     var asc = chronological();
     var serial = {};
     asc.forEach(function (e, i) { serial[e.id] = i + 1; });
-    // Latest date on top; the serial number stays tied to chronological order
-    var list = asc.filter(function (e) {
+    // The serial number stays tied to chronological (event date) order, whatever the sort
+    var list = sortList(asc.filter(function (e) {
       if (cat && e.category !== cat) return false;
       if (loc && e.location !== loc) return false;
       if (!q) return true;
       return (e.event + " " + e.notes).toLowerCase().indexOf(q) !== -1;
-    }).reverse();
+    }));
+    syncSortButtons();
 
     els.rows.innerHTML = list.map(function (e) {
       var color = COLORS[e.category] || "var(--c-others)";
       return '<tr data-id="' + esc(e.id) + '" class="' + (e.id === editingId ? "editing" : "") + '">' +
         '<td class="no">' + serial[e.id] + "</td>" +
         '<td class="date">' + esc(formatDate(e.date)) + "</td>" +
-        "<td>" + esc(e.event) + "</td>" +
+        (e.added ? '<td class="added">' + esc(formatDate(e.added)) + "</td>" : '<td class="none added">\u2013</td>') +
+        '<td class="event">' + esc(e.event) + "</td>" +
         '<td><span class="tag" style="--dot:' + color + '">' + esc(e.category) + "</span></td>" +
         (e.location ? "<td>" + esc(e.location) + "</td>" : '<td class="none">\u2013</td>') +
         '<td class="notes">' + esc(e.notes) + "</td>" +
@@ -847,6 +896,7 @@
   // ---- Events ----
   els.form.addEventListener("submit", function (ev) {
     ev.preventDefault();
+    var prev = editingId !== null ? entries.filter(function (e) { return e.id === editingId; })[0] : null;
     var entry = {
       id: editingId !== null ? editingId : nextId(),
       date: els.date.value,
@@ -854,6 +904,7 @@
       category: els.category.value,
       location: els.location.value,
       notes: els.notes.value.trim(),
+      added: prev ? (prev.added || "") : today(),   // the day the record was created (kept when edited)
       updated: today()                       // the day this event was added or last changed
     };
     if (!entry.event) { showMsg("Enter the event."); return; }
@@ -919,8 +970,8 @@
   }
   $("export-csv").addEventListener("click", function () {
     var sorted = chronological();
-    var lines = ["No,Date,Event,Category,Location,Notes"].concat(sorted.map(function (e, i) {
-      return [i + 1, e.date, e.event, e.category, e.location || "", e.notes].map(csvCell).join(",");
+    var lines = ["No,Event Date,Date Added,Event,Category,Location,Notes"].concat(sorted.map(function (e, i) {
+      return [i + 1, e.date, e.added || "", e.event, e.category, e.location || "", e.notes].map(csvCell).join(",");
     }));
     download("event-log-" + today() + ".csv", "\ufeff" + lines.join("\r\n"), "text/csv;charset=utf-8");
   });
@@ -952,6 +1003,7 @@
             category: CATEGORIES.indexOf(RENAMED[e.category] || e.category) !== -1 ? (RENAMED[e.category] || e.category) : "Others",
             location: LOCATIONS.indexOf(e.location) !== -1 ? e.location : "",
             notes: String(e.notes || ""),
+            added: /^\d{4}-\d{2}-\d{2}$/.test(String(e.added || "")) ? e.added : "",
             updated: /^\d{4}-\d{2}-\d{2}$/.test(String(e.updated || "")) ? e.updated : today()
           };
         });

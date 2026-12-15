@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-15",
   "events": [
     {
       "id": 11,
@@ -239,6 +239,15 @@
       "updated": "2026-12-11"
     },
     {
+      "id": 35,
+      "date": "2026-12-13",
+      "event": "Grand procession of 63 Nayanmars",
+      "category": "Others",
+      "location": "Surya Kund",
+      "notes": "Had the privilege of carrying Adiyogi statue on a Grand procession along with 63 Nayanmars from Surya Kund to Adiyogi Statue. 4pm to 7:30pm.",
+      "updated": "2026-12-14"
+    },
+    {
       "id": 30,
       "date": "2026-12-14",
       "event": "1-2-1 Yoga Asana Session",
@@ -255,6 +264,15 @@
       "location": "Devi Temple",
       "notes": "Klesha Nashana Kriya booked for 4pm at Devi Temple, Coimbatore. \nNamaskaram, Your registration is successful. Your booking reference number is SYT-1797060382-10001.",
       "updated": "2026-12-12"
+    },
+    {
+      "id": 36,
+      "date": "2026-12-20",
+      "event": "Margazhi Nagara Sankeertan",
+      "category": "Sadhanapada Events",
+      "location": "Kondrai Stay Area",
+      "notes": "Margazhi Nagara Sankeertan (Orientation on 20th evening and performance on 21st morning 4:00 am to 5:30 am",
+      "updated": "2026-12-15"
     },
     {
       "id": 34,
