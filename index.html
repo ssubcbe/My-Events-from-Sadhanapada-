@@ -97,20 +97,22 @@
 
   .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
   table { width: 100%; border-collapse: collapse; min-width: 900px; }
-  th, td { text-align: left; padding: 11px 10px; vertical-align: top; border-bottom: 1px solid var(--line); }
-  th { font-size: 0.85rem; font-weight: 600; color: var(--muted); background: var(--head-bg); white-space: nowrap; }
+  th, td { text-align: left; padding: 11px 8px; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { font-size: calc(1rem - 2pt); font-weight: 600; color: var(--muted); background: var(--head-bg); white-space: nowrap; }
   tr:last-child td { border-bottom: 0; }
   td { font-size: calc(1rem - 2pt); }
   td.no { width: 56px; color: var(--muted); font-variant-numeric: tabular-nums; }
   td.date { white-space: nowrap; font-variant-numeric: tabular-nums; }
   td.none { color: #9aa6a5; }
-  td.notes { color: #364444; white-space: pre-wrap; min-width: 240px; width: 34%; }
-  td.event { min-width: 150px; }
-  td.row-actions { white-space: nowrap; text-align: right; }
+  td.notes { color: #364444; white-space: pre-wrap; min-width: 170px; }
+  td.event { min-width: 120px; }
+  th.cat, td.cat { width: 1%; white-space: nowrap; }
+  td.row-actions { white-space: nowrap; text-align: right; padding-right: 26px; }
+  th:last-child { padding-right: 26px; }
   td.row-actions button { margin-left: 3px; }
-  td.row-actions button.small { padding: 1px 7px; font-size: 0.7rem; font-weight: 500; border-radius: 4px; line-height: 1.5; }
-  .sort-row th { padding: 6px 10px 0; border-bottom: 0; font-weight: 400; }
-  .sort-lbl { font-size: 0.7rem; color: var(--muted); margin-right: 4px; }
+  td.row-actions button.small { padding: 1px 6px; font-size: inherit; font-weight: 500; border-radius: 4px; line-height: 1.5; }
+  .sort-row th { padding: 6px 8px 0; border-bottom: 0; font-weight: 400; }
+  .sort-lbl { font-size: calc(1rem - 2pt); color: var(--muted); margin-right: 4px; }
   .sortbtn {
     padding: 0 5px; font-size: 0.62rem; line-height: 1.6; font-weight: 400;
     background: #fff; color: var(--muted); border: 1px solid #b9c4c3; border-radius: 3px;
@@ -328,7 +330,7 @@
             <button type="button" class="sortbtn" data-key="added" data-dir="asc" aria-label="Sort by date added, oldest first" title="Oldest first">&#9650;</button><button type="button" class="sortbtn" data-key="added" data-dir="desc" aria-label="Sort by date added, latest first" title="Latest first">&#9660;</button></th>
           <th colspan="5"></th>
         </tr>
-        <tr><th>No</th><th>Event Date</th><th>Date added</th><th>Event</th><th>Category</th><th>Location</th><th>Notes</th><th></th></tr>
+        <tr><th>No</th><th>Event Date</th><th>Date added</th><th>Event</th><th class="cat">Category</th><th>Location</th><th>Notes</th><th></th></tr>
       </thead>
       <tbody id="rows"></tbody>
     </table>
@@ -343,7 +345,7 @@
     <input type="file" id="import-file" accept="application/json,.json" hidden>
   </div>
   <p class="hint">Events are saved in this browser only. Download a backup to move them to another device or browser. The share page (timeline.html) shows the events from the events.json file in your GitHub repository, so upload a fresh events.json whenever you want to update it.</p>
-  <p class="hint">Version: 15 Dec 2026 q (event date, date added, sorting)</p>
+  <p class="hint">Version: 15 Dec 2026 r (table font, button inset, narrower category)</p>
 </div>
 
 <div id="tip" class="tip" role="tooltip"></div>
@@ -530,7 +532,7 @@
         '<td class="date">' + esc(formatDate(e.date)) + "</td>" +
         (e.added ? '<td class="added">' + esc(formatDate(e.added)) + "</td>" : '<td class="none added">\u2013</td>') +
         '<td class="event">' + esc(e.event) + "</td>" +
-        '<td><span class="tag" style="--dot:' + color + '">' + esc(e.category) + "</span></td>" +
+        '<td class="cat"><span class="tag" style="--dot:' + color + '">' + esc(e.category) + "</span></td>" +
         (e.location ? "<td>" + esc(e.location) + "</td>" : '<td class="none">\u2013</td>') +
         '<td class="notes">' + esc(e.notes) + "</td>" +
         '<td class="row-actions">' +
