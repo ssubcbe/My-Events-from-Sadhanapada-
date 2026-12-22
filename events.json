@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-22",
   "events": [
     {
       "id": 11,
@@ -280,8 +280,19 @@
       "event": "3rd IT All Hearts meeting",
       "category": "Monthly Meeting",
       "location": "Chamundi Prashala",
-      "notes": "11:00 am to 9:00 pm.",
-      "updated": "2026-12-12"
+      "notes": "Wonderful experience on Margazhi Nagara Sankeertan. 3 Chants (Shamboo, ), 1 hour (4:30 to 5:30am). \nAlso had a good day long IT all hearts meeting.  11:00 am to 9:00 pm. Met many of remote Annas in person (Darshan, Chetan, Baghya and Shubajit)\nAlso met Vimal and Kasi at ISHA. Very good to see them after a long time",
+      "added": "",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": 37,
+      "date": "2026-12-22",
+      "event": "Saptarishi Aarti (6:00pm to 9pm)",
+      "category": "Sadhanapada Events",
+      "location": "",
+      "notes": "Pending input",
+      "added": "2026-12-22",
+      "updated": "2026-12-22"
     },
     {
       "id": 20,
